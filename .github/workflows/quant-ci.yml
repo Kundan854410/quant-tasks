@@ -1,0 +1,42 @@
+name: Quant CI
+
+on:
+  push:
+    branches: [ main, 'feat/**' ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  quant-checks:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Validate REPO_MANIFEST.json
+      run: |
+        python3 - <<'EOF'
+        import json
+        m = json.load(open("REPO_MANIFEST.json", encoding="utf-8"))
+        for key in ("name", "brand", "domain", "upstream", "upstream_license", "ports"):
+            assert key in m, f"missing key: {key}"
+        assert isinstance(m["ports"].get("web"), int), "ports.web must be an integer"
+        print("REPO_MANIFEST.json OK")
+        EOF
+
+    - name: Require LICENSE and NOTICES.txt
+      run: |
+        test -s LICENSE || { echo "LICENSE missing or empty"; exit 1; }
+        test -s NOTICES.txt || { echo "NOTICES.txt missing or empty"; exit 1; }
+
+    - name: PHP syntax check (app/)
+      run: |
+        php --version
+        find app -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+    - name: Validate composer.json and composer.lock
+      run: composer validate

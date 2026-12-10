@@ -1,0 +1,35 @@
+QuantTasks - Third-Party Notices
+================================
+
+QuantTasks is a fork of Kanboard (https://github.com/kanboard/kanboard).
+
+Kanboard
+--------
+Copyright (c) Frédéric Guillot
+Licensed under the MIT License. The full license text is in the LICENSE file
+in this repository, which is retained unmodified as required by its terms.
+
+Fork changes
+------------
+This fork, maintained by Quantrinity, makes the following changes to Kanboard:
+
+- Visible branding changed from "Kanboard" to "QuantTasks" in the default page
+  title (app/Template/layout.php) and the header logo text
+  (app/Template/header/title.php).
+- README rewritten for QuantTasks.
+- Added fork metadata: NOTICES.txt, REPO_MANIFEST.json,
+  .env.quantrinity.example and .github/workflows/quant-ci.yml.
+
+PHP class names, namespaces, plugin APIs and translation keys are unchanged
+and still use the Kanboard name.
+
+Non-affiliation
+---------------
+QuantTasks and Quantrinity are not affiliated with, endorsed by, or sponsored
+by Kanboard or Frédéric Guillot. "Kanboard" is used only to identify the
+upstream project this software is derived from.
+
+Bundled dependencies
+--------------------
+Third-party libraries under vendor/ and assets/ keep their own licenses, as
+stated in their respective directories and in composer.lock.

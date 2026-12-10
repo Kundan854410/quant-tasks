@@ -44,7 +44,7 @@
             <?php elseif (isset($title)): ?>
                 <?= $this->text->e($title) ?>
             <?php else: ?>
-                Kanboard
+                QuantTasks
             <?php endif ?>
         </title>
 
